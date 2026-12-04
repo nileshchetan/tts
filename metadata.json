@@ -1,0 +1,6 @@
+{
+  "name": "AI Hindi Horror Voice Studio",
+  "description": "Professional Hindi horror, paranormal, and emotional storytelling text-to-speech production studio powered by Gemini TTS.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
