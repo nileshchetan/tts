@@ -172,12 +172,17 @@ async function directGeminiFetch<T>(
   apiKey: string,
   options: { method?: 'GET' | 'POST'; body?: unknown; model?: string } = {}
 ): Promise<T> {
+  const method = options.method ?? 'POST';
+  const headers: Record<string, string> = {
+    'x-goog-api-key': apiKey,
+  };
+  if (method !== 'GET') {
+    headers['Content-Type'] = 'application/json';
+  }
+
   const res = await fetch(`${GEMINI_API_BASE}${path}`, {
-    method: options.method ?? 'POST',
-    headers: {
-      'Content-Type': 'application/json',
-      'x-goog-api-key': apiKey,
-    },
+    method,
+    headers,
     body: options.body !== undefined ? JSON.stringify(options.body) : undefined,
   });
 
@@ -257,14 +262,21 @@ async function verifyDirectGeminiKey(
       message: 'Connected to Google Gemini Speech API.',
     };
   } catch (primaryErr) {
-    // Fallback check against gemini-4-hydrogen in case TTS model metadata has different visibility
+    // Never mask auth/permission errors
+    if (
+      primaryErr instanceof StudioApiError &&
+      primaryErr.code === 'INVALID_API_KEY'
+    ) {
+      throw primaryErr;
+    }
+    // Fallback check against models list if specific model metadata lookup returns 404
     try {
-      const fallback = await directGeminiFetch<{ name?: string }>(
-        '/models/gemini-4-hydrogen',
+      const listed = await directGeminiFetch<{ models?: Array<{ name?: string }> }>(
+        '/models?pageSize=5',
         apiKey,
-        { method: 'GET', model: 'gemini-4-hydrogen' }
+        { method: 'GET' }
       );
-      if (fallback?.name) {
+      if (Array.isArray(listed?.models)) {
         return {
           verifiedModels: [...SUPPORTED_TTS_MODELS],
           message: 'Gemini API key verified successfully.',

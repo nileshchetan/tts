@@ -41,6 +41,13 @@ export default defineConfig(() => {
             fs.copyFileSync(indexHtml, path.join(distDir, '404.html'));
             fs.writeFileSync(path.join(distDir, '.nojekyll'), '');
           }
+          // Keep /docs in sync with standalone relative-path builds so GitHub Pages
+          // works out of the box whether configured as GitHub Actions, /docs, or /root.
+          if (process.env.VITE_BASE_PATH === undefined && fs.existsSync(distDir)) {
+            const docsDir = path.resolve(rootDir, 'docs');
+            fs.rmSync(docsDir, {recursive: true, force: true});
+            fs.cpSync(distDir, docsDir, {recursive: true, force: true});
+          }
         },
       },
     ],

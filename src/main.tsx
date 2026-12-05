@@ -45,6 +45,8 @@ class StudioErrorBoundary extends React.Component<
   }
 }
 
+(window as Window & { __STUDIO_MOUNTED__?: boolean }).__STUDIO_MOUNTED__ = true;
+
 createRoot(document.getElementById('root')!).render(
   <StudioErrorBoundary>
     <App />
