@@ -51,7 +51,7 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
       {/* Atmospheric Hero Banner with Quick Start Actions */}
       <section className="relative overflow-hidden rounded-xl border border-white/[0.08] bg-[#13111C]">
         <img
-          src="/src/assets/images/studio_hero_backdrop_1796393340462.jpg"
+          src={`${import.meta.env.BASE_URL}src/assets/images/studio_hero_backdrop_1796393340462.jpg`}
           alt="Hindi horror voice production booth"
           referrerPolicy="no-referrer"
           className="absolute inset-0 h-full w-full object-cover opacity-35"

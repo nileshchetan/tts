@@ -141,6 +141,7 @@ export default function App() {
             connected: false,
             mode: 'disconnected' as const,
             serverSecretConfigured: false,
+            staticHostMode: true,
             maskedKey: null,
             supportedModels: [
               'gemini-3.8-flash-tts',
@@ -164,6 +165,7 @@ export default function App() {
           connected: auth.connected,
           mode: auth.mode,
           serverSecretConfigured: auth.serverSecretConfigured,
+          staticHostMode: Boolean(auth.staticHostMode),
           maskedKey: auth.maskedKey,
           activeModel: storage.settings.defaultModel || 'gemini-3.8-flash-tts',
           lastVerifiedAt: auth.connected ? new Date().toISOString() : null,

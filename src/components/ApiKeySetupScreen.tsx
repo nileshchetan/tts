@@ -101,7 +101,7 @@ export const ApiKeySetupScreen: React.FC<ApiKeySetupScreenProps> = ({
       {/* Left atmospheric studio visual */}
       <div className="relative lg:w-5/12 min-h-[260px] lg:min-h-screen overflow-hidden border-b lg:border-b-0 lg:border-r border-white/[0.08] bg-[#13111C]">
         <img
-          src="/src/assets/images/studio_hero_backdrop_1796393340462.jpg"
+          src={`${import.meta.env.BASE_URL}src/assets/images/studio_hero_backdrop_1796393340462.jpg`}
           alt="Atmospheric Hindi horror voice recording studio"
           referrerPolicy="no-referrer"
           className="absolute inset-0 h-full w-full object-cover opacity-55"
@@ -111,7 +111,7 @@ export const ApiKeySetupScreen: React.FC<ApiKeySetupScreenProps> = ({
         <div className="relative z-10 flex h-full flex-col justify-between p-8 lg:p-12">
           <div className="flex items-center gap-3.5">
             <img
-              src="/src/assets/images/studio_brand_emblem_1796393350295.jpg"
+              src={`${import.meta.env.BASE_URL}src/assets/images/studio_brand_emblem_1796393350295.jpg`}
               alt="AI Hindi Horror Voice Studio emblem"
               referrerPolicy="no-referrer"
               className="h-11 w-11 rounded-lg object-cover border border-white/15 bg-[#1A1726]"
@@ -158,8 +158,10 @@ export const ApiKeySetupScreen: React.FC<ApiKeySetupScreenProps> = ({
             </h2>
             <p className="text-sm text-[#A39EB8] leading-relaxed">
               Establish a verified Gemini API connection before entering the voice production
-              studio. Your personal key is held strictly in server session memory and is never
-              stored in browser storage.
+              studio.{' '}
+              {connection.staticHostMode
+                ? 'Running in static browser mode: your personal key stays strictly in volatile tab memory and is cleared on refresh.'
+                : 'Your personal key is held strictly in server session memory and is never stored in browser storage.'}
             </p>
           </div>
 
@@ -292,9 +294,9 @@ export const ApiKeySetupScreen: React.FC<ApiKeySetupScreenProps> = ({
           <div className="border-t border-white/[0.08] pt-5 flex items-start gap-3 text-xs text-[#918BA8] leading-relaxed">
             <ShieldCheck className="h-4 w-4 text-violet-400 shrink-0 mt-0.5" />
             <p>
-              Session-only security: your personal API key is transmitted over HTTPS to this
-              studio&apos;s backend proxy, never written to localStorage, IndexedDB, URLs, or logs,
-              and cleared automatically when your session ends.
+              {connection.staticHostMode
+                ? 'Session-only security: on static hosting (such as GitHub Pages), your API key is sent directly to Google Gemini over HTTPS via request headers, never written to localStorage, IndexedDB, URLs, or logs, and cleared automatically when you close or refresh the tab.'
+                : "Session-only security: your personal API key is transmitted over HTTPS to this studio's backend proxy, never written to localStorage, IndexedDB, URLs, or logs, and cleared automatically when your session ends."}
             </p>
           </div>
         </div>

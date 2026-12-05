@@ -249,6 +249,7 @@ export interface ApiConnectionState {
   connected: boolean;
   mode: 'owner-server-secret' | 'user-byok-session' | 'disconnected';
   serverSecretConfigured: boolean;
+  staticHostMode?: boolean;
   maskedKey: string | null;
   activeModel: GeminiTtsModel;
   lastVerifiedAt: string | null;

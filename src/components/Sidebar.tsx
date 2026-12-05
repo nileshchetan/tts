@@ -57,7 +57,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
       <div className="flex items-center justify-between gap-3 px-5 py-4 border-b border-white/[0.08]">
         <div className="flex items-center gap-3 min-w-0">
           <img
-            src="/src/assets/images/studio_brand_emblem_1796393350295.jpg"
+            src={`${import.meta.env.BASE_URL}src/assets/images/studio_brand_emblem_1796393350295.jpg`}
             alt="AI Hindi Horror Voice Studio logo"
             referrerPolicy="no-referrer"
             className="h-9 w-9 rounded-lg object-cover border border-white/10 shrink-0 bg-[#1A1726]"
